@@ -1,0 +1,13 @@
+<Project>
+
+    <!--
+      Central package management: every version is declared once here, and the projects name only the package.
+
+      `Microsoft.TemplateEngine.Tasks` stays out of this file: the template SDK marks it as implicitly defined, and
+      NuGet rejects a central version for such a reference (NU1009). Its version is written at the reference.
+    -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+</Project>
