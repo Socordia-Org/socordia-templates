@@ -39,3 +39,6 @@ socordia_naming.variable.casing = camel
 # Diagnostic severities: none, silent, suggestion, warning, error
 # socordia_diagnostic.SOC007.severity = suggestion
 socordia_diagnostic.SOC019.severity = warning
+socordia_diagnostic.SOC020.severity = error
+socordia_diagnostic.SOC021.severity = error
+socordia_diagnostic.SOC022.severity = suggestion
