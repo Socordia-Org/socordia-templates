@@ -1,0 +1,23 @@
+<Project Sdk="Socordia.Sdk/0.2.1">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
+  </ItemGroup>
+
+  <!-- Microsoft.NET.Test.Sdk sets OutputType to Exe, which makes the Socordia compiler require a `main`
+       function. VSTest loads the test assembly directly, so compile as a library. -->
+  <Target Name="SetOutputType" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <OutputType>Library</OutputType>
+    </PropertyGroup>
+  </Target>
+
+</Project>

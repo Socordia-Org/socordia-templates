@@ -20,6 +20,17 @@ Template for creating Socordia class libraries.
 4. Modify `Class1.scs` (optional)
 5. `dotnet build`
 
+## mstest
+
+Template for creating an MSTest test project in Socordia.
+
+### How to run
+1. Install socordia templates
+2. `dotnet new mstest -lang Socordia`
+3. `dotnet restore`
+4. Modify `UnitTest1.scs` and `UnitTest1.implementation.scs` (optional)
+5. `dotnet test`
+
 ## analyzer
 
 Template for creating a NuGet package with a Socordia diagnostic analyzer and code fix provider, written in Socordia.

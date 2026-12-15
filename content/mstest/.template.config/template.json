@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "furesoft",
+  "classifications": ["Test", "MSTest"],
+  "name": "MSTest Test Project",
+  "description": "A project for creating an MSTest test project in Socordia",
+  "groupIdentity": "Microsoft.Test.MSTest",
+  "identity": "Socordia.Templates.MSTest",
+  "shortName": "mstest",
+  "sourceName": "MSTestProject1",
+  "defaultName": "MSTestProject1",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "Socordia",
+    "type": "project"
+  }
+}
