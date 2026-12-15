@@ -1,0 +1,73 @@
+name: Publish Socordia.Templates
+
+on:
+  push:
+    tags:
+    - "templates-v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Pack and push Socordia.Templates
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Set up .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 11.0.x
+        include-prerelease: true
+
+    - name: Derive the package version from the tag
+      id: version
+      shell: bash
+      run: |
+        # A tag such as templates-v1.0.1 gives 1.0.1. A manual run uses the version in the csproj.
+        if [[ "$GITHUB_REF" == refs/tags/templates-v* ]]; then
+          echo "version=${GITHUB_REF#refs/tags/templates-v}" >> "$GITHUB_OUTPUT"
+        else
+          echo "version=" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Pack the template package
+      shell: bash
+      env:
+        PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        args=(--configuration Release --output artifacts/packages)
+        if [ -n "$PACKAGE_VERSION" ]; then
+          args+=("-p:PackageVersion=$PACKAGE_VERSION")
+        fi
+        dotnet pack socordia-templates.csproj "${args[@]}"
+
+    - name: Sign in to NuGet with Trusted Publishing
+      id: nuget_login
+      uses: NuGet/login@v1
+      with:
+        user: furesoft
+
+    - name: Push to NuGet
+      shell: bash
+      env:
+        NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+      run: |
+        set -euo pipefail
+        for package in artifacts/packages/Socordia.Templates.*.nupkg; do
+          case "$package" in
+            *.symbols.nupkg) continue ;;
+          esac
+
+          dotnet nuget push "$package" \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" \
+            --skip-duplicate
+        done
