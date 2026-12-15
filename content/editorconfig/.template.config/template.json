@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "furesoft",
+  "classifications": ["Config"],
+  "name": "Socordia .editorconfig",
+  "description": "A .editorconfig with defaults for Socordia source files",
+  "groupIdentity": "Socordia.EditorConfig",
+  "identity": "Socordia.Templates.EditorConfig",
+  "shortName": "socordia-editorconfig",
+  "tags": {
+    "language": "Socordia",
+    "type": "item"
+  }
+}

@@ -6,5 +6,46 @@ Template for creating .NET core console applications in Socordia.
 1. Install socordia templates
 2. `dotnet new console -lang Socordia`
 3. `dotnet restore`
-4.  Modify `program.sc` (optional)
+4.  Modify `program.scs` (optional)
 5. `dotnet run`
+
+## library
+
+Template for creating Socordia class libraries.
+
+### How to run
+1. Install socordia templates
+2. `dotnet new library -lang Socordia`
+3. `dotnet restore`
+4. Modify `Class1.scs` (optional)
+5. `dotnet build`
+
+## analyzer
+
+Template for creating a NuGet package with a Socordia diagnostic analyzer and code fix provider, written in Socordia.
+
+### How to run
+1. Install socordia templates
+2. `dotnet new socordia-analyzer -n MyAnalyzer`
+3. `dotnet restore`
+4. Replace the example rule (`SOC900`) in `Analyzer1Analyzer.scs` and its repair in `Analyzer1CodeFix.scs`
+5. `dotnet pack`
+
+### Package convention
+
+The project sets `<IsAnalyzer>true</IsAnalyzer>`; the Socordia SDK then packs the assembly into the folder
+`analyzers/socordia/` of the NuGet package automatically, so the project needs no `None` pack item of its own.
+`SocordiaBuildTask` receives the resolved analyzer assets from the .NET SDK and keeps only the ones below
+`analyzers/socordia/`; analyzers for C# or VB in the usual `analyzers/dotnet/...` folders are ignored. See
+`docs/analyzers.md` in the Socordia repository for the contract and the `.editorconfig` severity keys.
+
+## editorconfig
+
+A file template for a sensible `.editorconfig` of Socordia source files. It sets indentation, line endings, the
+formatter keys (`socordia_*`), naming rules for all declaration kinds, and example diagnostic severities.
+
+### How to run
+1. Install socordia templates
+2. `dotnet new socordia-editorconfig`
+
+The console, library and analyzer templates already contain this `.editorconfig`.

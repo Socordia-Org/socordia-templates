@@ -1,0 +1,32 @@
+import Socordia.LSP.Analysis;
+import System.Collections.Generic;
+
+public class Analyzer1CodeFix : ICodeFixProvider
+{
+}
+
+implement Analyzer1CodeFix
+{
+    prop FixableDiagnosticIds: IReadOnlyList<string>
+    {
+        get
+        {
+            let list: List<string> = List<string>::new();
+            list.Add("SOC900");
+            return list;
+        }
+    }
+
+    func Fix(finding: Finding, _documentText: string) -> IEnumerable<CodeFix>
+    {
+        let position = finding.Span.Item1;
+        let changes: List<TextChange> = List<TextChange>::new();
+        changes.Add(TextChange::new(position, position, "\n"));
+
+        let others: Dictionary<string, IReadOnlyList<TextChange>> =
+            Dictionary<string, IReadOnlyList<TextChange>>::new();
+        let fixes: List<CodeFix> = List<CodeFix>::new();
+        fixes.Add(CodeFix::new("Add a newline at the end", changes, others));
+        return fixes;
+    }
+}

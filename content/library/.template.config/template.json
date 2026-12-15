@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "furesoft",
+  "classifications": ["Common", "Library"],
+  "name": "Class Library",
+  "description": "A project for creating a class library in Socordia",
+  "groupIdentity": "Microsoft.Common.Library",
+  "identity": "Socordia.Templates.Library",
+  "shortName": "library",
+  "sourceName": "Library1",
+  "defaultName": "Library1",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "Socordia",
+    "type": "project"
+  }
+}

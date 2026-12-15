@@ -1,0 +1,41 @@
+root = true
+
+# Defaults for Socordia source files. Formatting keys are read by the language server formatter, the
+# socordia_* diagnostic keys by the analyzer severities, and the naming keys by the naming rule (SOC019).
+
+[*.scs]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Formatter
+socordia_new_line_before_open_brace = all
+socordia_space_around_operators = true
+socordia_space_after_comma = insert
+socordia_space_inside_parens = remove
+socordia_space_after_keyword = insert
+socordia_space_before_call_paren = remove
+socordia_collapse_spaces = true
+socordia_blank_line_between_declarations = true
+socordia_max_line_length = 120
+socordia_sort_imports_on_save = true
+
+# Naming rules: prefix/suffix optional, casing is pascal, camel, snake or upper_snake
+socordia_naming.class.casing = pascal
+socordia_naming.struct.casing = pascal
+socordia_naming.union.casing = pascal
+socordia_naming.enum.casing = pascal
+socordia_naming.interface.prefix = I
+socordia_naming.interface.casing = pascal
+# Functions are not configured: free functions are camelCase, members that implement .NET interfaces keep their
+# PascalCase name here.
+socordia_naming.property.casing = pascal
+socordia_naming.field.casing = pascal
+socordia_naming.variable.casing = camel
+
+# Diagnostic severities: none, silent, suggestion, warning, error
+# socordia_diagnostic.SOC007.severity = suggestion
+socordia_diagnostic.SOC019.severity = warning

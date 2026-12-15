@@ -1,0 +1,57 @@
+import Socordia.CodeAnalysis.AST;
+import Socordia.CodeAnalysis.Parsing;
+import Socordia.LSP.Analysis;
+import Socordia.LSP.Configuration;
+import System.Collections.Generic;
+
+public class Analyzer1Analyzer : IDiagnosticAnalyzer
+{
+}
+
+implement Analyzer1Analyzer
+{
+    // SOC900: the file should end with a newline. Replace the rule with the one the package should check.
+    prop SupportedDiagnostics: IReadOnlyList<DiagnosticDescriptor>
+    {
+        get
+        {
+            let descriptor = DiagnosticDescriptor::new(
+                "SOC900",
+                "Missing final newline",
+                System.Enum::Parse<MessageSeverity>("Warning"),
+                "Style",
+                default(System.Nullable<ConfiguredSeverity>));
+            let list: List<DiagnosticDescriptor> = List<DiagnosticDescriptor>::new();
+            list.Add(descriptor);
+            return list;
+        }
+    }
+
+    func Analyze(context: AnalysisContext)
+    {
+        let text = context.Unit.Document.Text;
+        let length = text.Length;
+
+        if (length > 0)
+        {
+            let last = text.Substring(length - 1, 1);
+            let hasNewline = last == "\n";
+
+            if (!hasNewline)
+            {
+                let descriptor = DiagnosticDescriptor::new(
+                    "SOC900",
+                    "Missing final newline",
+                    System.Enum::Parse<MessageSeverity>("Warning"),
+                    "Style",
+                    default(System.Nullable<ConfiguredSeverity>));
+                context.Report(
+                    descriptor,
+                    "The file should end with a newline.",
+                    System.ValueTuple<i32, i32>::new(length, length),
+                    "",
+                    context.Unit.Declarations);
+            }
+        }
+    }
+}

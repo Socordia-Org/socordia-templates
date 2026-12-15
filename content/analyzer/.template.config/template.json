@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "furesoft",
+  "classifications": ["Common", "Analyzer"],
+  "name": "Socordia Analyzer",
+  "description": "A package with a Socordia diagnostic analyzer and code fix provider",
+  "groupIdentity": "Socordia.Analyzer",
+  "identity": "Socordia.Templates.Analyzer",
+  "shortName": "socordia-analyzer",
+  "sourceName": "Analyzer1",
+  "defaultName": "Analyzer1",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "Socordia",
+    "type": "project"
+  }
+}

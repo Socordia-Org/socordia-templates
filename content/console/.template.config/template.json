@@ -7,7 +7,7 @@
   "groupIdentity": "Microsoft.Common.Console",
   "identity": "Socordia.Templates.ConsoleApp",
   "shortName": "console",
-  "sourceName": "Socordia",
+  "sourceName": "ConsoleApp1",
   "defaultName": "ConsoleApp1",
   "preferNameDirectory": true,
   "tags": {
