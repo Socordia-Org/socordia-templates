@@ -1,0 +1,21 @@
+<Project Sdk="Socordia.Sdk/0.2.1">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Refactoring1</AssemblyName>
+    <RootNamespace>Refactoring1</RootNamespace>
+    <PackageId>Refactoring1</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Refactoring provider package for Socordia</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IsAnalyzer>true</IsAnalyzer>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Socordia.Analyzers.Api" Version="1.0.75" />
+  </ItemGroup>
+
+</Project>

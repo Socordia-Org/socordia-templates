@@ -50,6 +50,19 @@ The project sets `<IsAnalyzer>true</IsAnalyzer>`; the Socordia SDK then packs th
 `analyzers/socordia/`; analyzers for C# or VB in the usual `analyzers/dotnet/...` folders are ignored. See
 `docs/analyzers.md` in the Socordia repository for the contract and the `.editorconfig` severity keys.
 
+## refactoring
+
+Template for creating a NuGet package with a Socordia refactoring provider (`IRefactoringProvider`), written in
+Socordia. It contains no diagnostic; the language server loads the provider from the same
+`analyzers/socordia/` package convention as analyzers and code fixes.
+
+### How to run
+1. Install socordia templates
+2. `dotnet new socordia-refactoring -n MyRefactoring`
+3. `dotnet restore`
+4. Replace the example refactoring (`Add a final newline`) in `Refactoring1Refactoring.scs`
+5. `dotnet pack`
+
 ## editorconfig
 
 A file template for a sensible `.editorconfig` of Socordia source files. It sets indentation, line endings, the
@@ -59,4 +72,4 @@ formatter keys (`socordia_*`), naming rules for all declaration kinds, and examp
 1. Install socordia templates
 2. `dotnet new socordia-editorconfig`
 
-The console, library and analyzer templates already contain this `.editorconfig`.
+The console, library, analyzer and refactoring templates already contain this `.editorconfig`.

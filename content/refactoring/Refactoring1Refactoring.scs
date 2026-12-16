@@ -1,0 +1,38 @@
+import Socordia.CodeAnalysis.AST;
+import Socordia.LSP.Analysis;
+import System.Collections.Generic;
+
+public class Refactoring1Refactoring : IRefactoringProvider
+{
+}
+
+implement Refactoring1Refactoring
+{
+    prop Title: string
+    {
+        get
+        {
+            return "Add a final newline";
+        }
+    }
+
+    func Refactor(_unit: CompilationUnit, documentText: string) -> CodeFix
+    {
+        if (documentText.Length == 0)
+        {
+            return default(CodeFix);
+        }
+
+        let last = documentText.Substring(documentText.Length - 1, 1);
+        if (last == "\n")
+        {
+            return default(CodeFix);
+        }
+
+        let changes: List<TextChange> = List<TextChange>::new();
+        changes.Add(TextChange::new(documentText.Length, documentText.Length, "\n"));
+        let others: Dictionary<string, IReadOnlyList<TextChange>> =
+            Dictionary<string, IReadOnlyList<TextChange>>::new();
+        return CodeFix::new("Add a final newline", changes, others);
+    }
+}
