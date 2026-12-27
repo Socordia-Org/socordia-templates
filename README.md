@@ -1,3 +1,27 @@
+## Install the Socordia SDK
+
+The templates reference the SDK without a version:
+
+```xml
+<Project Sdk="Socordia.Sdk">
+```
+
+So the SDK has to be installed into the `Sdks` folder of your .NET SDK, next to `Microsoft.NET.Sdk`. The SDK targets
+`net11.0`, so the highest installed .NET SDK is used.
+
+Download the [install script](https://github.com/Socordia-Org/Socordia/blob/main/scripts/install-socordia-sdk.ps1) from
+the Socordia repository and run it in PowerShell 5.1 or PowerShell 7. It downloads the latest `Socordia.Sdk` package
+from nuget.org and installs it; on Windows it asks for administrator rights, because the dotnet installation is usually
+protected:
+
+```powershell
+.\install-socordia-sdk.ps1
+```
+
+Without the script, download the [Socordia.Sdk package](https://www.nuget.org/packages/Socordia.Sdk), extract the
+`.nupkg` as a zip and copy its content into `<dotnet>\sdk\<version>\Sdks\Socordia.Sdk` (the folder that contains
+`Sdk\Sdk.props`).
+
 ## console-app
 
 Template for creating .NET core console applications in Socordia. 
