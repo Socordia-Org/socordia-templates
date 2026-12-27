@@ -1,4 +1,4 @@
-<Project Sdk="Socordia.Sdk/0.2.1">
+<Project Sdk="Socordia.Sdk/0.2.2">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
