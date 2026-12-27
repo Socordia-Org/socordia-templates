@@ -18,9 +18,9 @@ protected:
 .\install-socordia-sdk.ps1
 ```
 
-Without the script, download the [Socordia.Sdk package](https://www.nuget.org/packages/Socordia.Sdk), extract the
-`.nupkg` as a zip and copy its content into `<dotnet>\sdk\<version>\Sdks\Socordia.Sdk` (the folder that contains
-`Sdk\Sdk.props`).
+The VS Code extension has the command **Socordia: Install Socordia SDK**, which does the same as the script. Without
+the script, download the [Socordia.Sdk package](https://www.nuget.org/packages/Socordia.Sdk), extract the `.nupkg` as
+a zip and copy its content into `<dotnet>\sdk\<version>\Sdks\Socordia.Sdk` (the folder that contains `Sdk\Sdk.props`).
 
 ## console-app
 
