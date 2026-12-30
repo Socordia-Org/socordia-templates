@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <PackageId>Socordia.Templates</PackageId>
-    <PackageVersion>1.0</PackageVersion>
+    <PackageVersion>1.2</PackageVersion>
     <Title>Socordia.Templates</Title>
     <Authors>furesoft</Authors>
     <Description>TODO: fill the package description here</Description>
